@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himalay Rajwani | Senior Data Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght=300;400;500;600;700&family=Inter:wght=300;400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        #data-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+        .glass-card {
+            background: rgba(11, 17, 34, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(6, 182, 212, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(168, 85, 247, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(6, 182, 212, 0.15);
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+        .gradient-border {
+            position: relative;
+        }
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(to bottom right, rgba(6, 182, 212, 0.3), rgba(168, 85, 247, 0.05));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* --- CSS Live Data Pipeline Simulation Animations --- */
+        @keyframes pipeline-flow {
+            0% { transform: translateY(0) scale(0.9); opacity: 0.1; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-30px) scale(1.1); opacity: 0; filter: blur(1px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 12px rgba(6, 182, 212, 0.2); border-color: rgba(6, 182, 212, 0.2); }
+            50% { box-shadow: 0 0 24px rgba(168, 85, 247, 0.5); border-color: rgba(168, 85, 247, 0.6); }
+        }
+        @keyframes bar-chart-grow {
+            0%, 100% { height: 30%; }
+            50% { height: 85%; }
+        }
+        @keyframes bar-chart-grow-delayed {
+            0%, 100% { height: 45%; }
+            50% { height: 95%; }
+        }
+        .animate-flow-node {
+            position: relative;
+        }
+        .animate-flow-node::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: inherit;
+            border: 1px solid transparent;
+            animation: pulse-glow 3s infinite ease-in-out;
+            pointer-events: none;
+        }
+        .stream-packet {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #06b6d4;
+            border-radius: full;
+            box-shadow: 0 0 8px #06b6d4;
+            animation: pipeline-flow 2s infinite linear;
+        }
+    </style>
+</head>
+<body class="text-gray-300 antialiased selection:bg-cyan-500 selection:text-black">
+
+    <canvas id="data-canvas"></canvas>
+
+    <header class="sticky top-0 z-50 bg-gray-950/70 backdrop-blur-md border-b border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                    <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-bold font-display text-white tracking-wide leading-none">HIMALAY RAJWANI</span>
+                    <span class="text-xs text-cyan-400 font-mono mt-1">DATA_ENGINEER__</span>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                <a href="#about" class="text-gray-400 hover:text-cyan-400 transition-colors">About</a>
+                <a href="#skills" class="text-gray-400 hover:text-cyan-400 transition-colors">Core Stack</a>
+                <a href="#experience" class="text-gray-400 hover:text-cyan-400 transition-colors">Experience</a>
+                <a href="#projects" class="text-gray-400 hover:text-cyan-400 transition-colors">Case Studies</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="Himalay_Rajwani_Resume.pdf" download="Himalay_Rajwani_Resume.pdf" class="flex text-sm border border-cyan-500/30 hover:border-cyan-400 bg-cyan-950/20 text-cyan-400 font-semibold px-4 py-2 rounded-xl transition items-center gap-2 shadow-lg shadow-cyan-500/10">
+                    <i data-lucide="download" class="w-4 h-4"></i> Download Resume
+                </a>
+                <a href="mailto:himalayrajwani71@gmail.com" class="text-sm bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold px-4 py-2 rounded-xl hover:opacity-90 transition shadow-lg shadow-cyan-500/10 flex items-center gap-2">
+                    <i data-lucide="terminal" class="w-4 h-4"></i> Contact
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-36">
+
+        <section class="w-full max-w-5xl mx-auto mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center bg-gray-950/40 backdrop-blur rounded-3xl border border-gray-900 p-8 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-transparent to-purple-500/5 pointer-events-none"></div>
+                
+                <div class="space-y-4 relative z-10">
+                    <div class="flex items-center gap-2 text-xs font-mono tracking-wider text-cyan-400 uppercase">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span> STAGE 01: INGESTION
+                    </div>
+                    <h3 class="text-xl font-bold font-display text-white">Multi-Source Ingestion</h3>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+                        <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex items-center gap-2">
+                            <i data-lucide="file-json" class="w-4 h-4 text-cyan-400"></i> JSON / XML
+                        </div>
+                        <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex items-center gap-2">
+                            <i data-lucide="database" class="w-4 h-4 text-cyan-400"></i> SQL/Oracle
+                        </div>
+                        <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex items-center gap-2">
+                            <i data-lucide="activity" class="w-4 h-4 text-cyan-400"></i> FHIR Streams
+                        </div>
+                        <div class="p-3 bg-gray-900/80 rounded-xl border border-gray-800 flex items-center gap-2">
+                            <i data-lucide="server" class="w-4 h-4 text-cyan-400"></i> Mainframe logs
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center justify-center space-y-4 relative py-6 md:py-0">
+                    <div class="hidden md:block absolute left-0 w-12 h-0.5 bg-gradient-to-r from-cyan-500 to-purple-500 opacity-30"></div>
+                    <div class="hidden md:block absolute right-0 w-12 h-0.5 bg-gradient-to-r from-purple-500 to-emerald-500 opacity-30"></div>
+                    
+                    <div class="w-24 h-24 rounded-2xl bg-gradient-to-tr from-cyan-500 via-purple-600 to-emerald-500 p-0.5 animate-flow-node flex items-center justify-center">
+                        <div class="w-full h-full bg-gray-950 rounded-2xl flex flex-col items-center justify-center text-center p-2">
+                            <i data-lucide="refresh-cw" class="w-8 h-8 text-purple-400 animate-spin" style="animation-duration: 8s;"></i>
+                            <span class="text-[10px] font-mono text-purple-300 mt-2 tracking-widest">SPARK_ENGINE</span>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xs font-mono text-purple-400">TRANSFORMING</div>
+                        <div class="text-[11px] text-gray-500 font-mono mt-0.5">SCD Type 1/2 & Parquet Partitioning</div>
+                    </div>
+                </div>
+
+                <div class="space-y-4 relative z-10">
+                    <div class="flex items-center gap-2 text-xs font-mono tracking-wider text-emerald-400 uppercase">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> STAGE 03: CONSUMPTION
+                    </div>
+                    <h3 class="text-xl font-bold font-display text-white">Reporting Analytics</h3>
+                    <div class="p-4 bg-gray-900/60 border border-emerald-900/30 rounded-2xl flex items-center justify-between">
+                        <div class="space-y-1">
+                            <div class="text-xs font-mono text-emerald-400">Synapse Dedicated Pools</div>
+                            <div class="text-lg font-bold text-white font-display">Sub-second Queries</div>
+                        </div>
+                        <div class="flex items-end gap-1 h-10 w-12 pb-1">
+                            <div class="w-2 bg-emerald-500 rounded-sm" style="animation: bar-chart-grow 1.2s infinite ease-in-out"></div>
+                            <div class="w-2 bg-emerald-400 rounded-sm" style="animation: bar-chart-grow-delayed 1.5s infinite ease-in-out"></div>
+                            <div class="w-2 bg-teal-500 rounded-sm" style="animation: bar-chart-grow 0.9s infinite ease-in-out"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="about" class="pt-4 flex flex-col items-center text-center space-y-10 relative">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute top-20 left-1/4 w-[500px] h-[500px] bg-purple-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-950/20 text-purple-400 text-xs font-mono tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+                PIPELINE STATUS: ACTIVE & OPTIMIZED
+            </div>
+
+            <h1 class="text-5xl sm:text-7xl lg:text-8xl font-extrabold text-white tracking-tight leading-none max-w-5xl font-display">
+                Engineering High-Throughput <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-400 to-purple-500 neon-text-cyan">Data Systems</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-gray-400 max-w-3xl font-light leading-relaxed">
+                Accomplished Senior Data Engineer specializing in transforming massive unstructured ecosystems into actionable architectures. Expert in orchestrating enterprise workflows across Python, PySpark, SQL databases, and secure healthcare-compliant data frameworks.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 pt-2">
+                <a href="https://www.linkedin.com/in/himalay-rajwani-a65235154/" target="_blank" class="bg-gray-900/60 backdrop-blur border border-gray-800 hover:border-gray-700 text-gray-300 px-8 py-4 rounded-xl flex items-center gap-2 transition font-medium">
+                    <i data-lucide="linkedin" class="w-5 h-5 text-cyan-400"></i> LinkedIn
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 w-full pt-16">
+                <div class="glass-card gradient-border p-6 rounded-2xl">
+                    <div class="text-gray-500 text-xs font-mono uppercase tracking-wider mb-2">Compute Native</div>
+                    <div class="text-2xl font-bold font-display text-white">Python / PySpark</div>
+                </div>
+                <div class="glass-card gradient-border p-6 rounded-2xl">
+                    <div class="text-gray-500 text-xs font-mono uppercase tracking-wider mb-2">Relational Storage</div>
+                    <div class="text-2xl font-bold font-display text-cyan-400">SQL & Oracle</div>
+                </div>
+                <div class="glass-card gradient-border p-6 rounded-2xl">
+                    <div class="text-gray-500 text-xs font-mono uppercase tracking-wider mb-2">Cloud Infrastructure</div>
+                    <div class="text-2xl font-bold font-display text-white">Azure Native</div>
+                </div>
+                <div class="glass-card gradient-border p-6 rounded-2xl">
+                    <div class="text-gray-500 text-xs font-mono uppercase tracking-wider mb-2">Data Governance</div>
+                    <div class="text-2xl font-bold font-display text-purple-400">Unity Catalog</div>
+                </div>
+                <div class="glass-card gradient-border p-6 rounded-2xl">
+                    <div class="text-gray-500 text-xs font-mono uppercase tracking-wider mb-2">Domain Focus</div>
+                    <div class="text-2xl font-bold font-display text-white">FHIR Data</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="space-y-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-900 pb-6">
+                <div>
+                    <h2 class="text-4xl font-bold font-display text-white tracking-tight">Core Technical Infrastructure</h2>
+                    <p class="text-gray-400 mt-1">Production verified engineering competencies built over 4.11+ years of delivery.</p>
+                </div>
+                <div class="text-xs font-mono text-cyan-500 bg-cyan-950/30 px-3 py-1 rounded-md border border-cyan-900/50 self-start md:self-auto">
+                    READY FOR PRODUCTION DEPLOYMENT
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card gradient-border p-8 rounded-2xl space-y-6">
+                    <div class="h-12 w-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+                        <i data-lucide="code-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white font-display">Languages & Compute Engines</h3>
+                        <p class="text-sm text-gray-400 mt-1">High-volume analytical scaling systems using optimized execution engines.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="text-xs bg-cyan-950/30 border border-cyan-800/40 text-cyan-300 font-mono px-3 py-1.5 rounded-lg">Python</span>
+                        <span class="text-xs bg-purple-950/30 border border-purple-800/40 text-purple-300 font-mono px-3 py-1.5 rounded-lg">PySpark</span>
+                        <span class="text-xs bg-gray-900 border border-gray-800 text-gray-300 px-3 py-1.5 rounded-lg">C++</span>
+                        <span class="text-xs bg-gray-900 border border-gray-800 text-gray-300 px-3 py-1.5 rounded-lg">Flask</span>
+                    </div>
+                </div>
+
+                <div class="glass-card gradient-border p-8 rounded-2xl space-y-6">
+                    <div class="h-12 w-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400">
+                        <i data-lucide="cloud" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white font-display">Azure Cloud Architecture</h3>
+                        <p class="text-sm text-gray-400 mt-1">Native implementations across the complete Microsoft data suite topology.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="text-xs bg-cyan-950/30 border border-cyan-800/40 text-cyan-300 font-mono px-3 py-1.5 rounded-lg">Azure Data Factory</span>
+                        <span class="text-xs bg-cyan-950/30 border border-cyan-800/40 text-cyan-300 font-mono px-3 py-1.5 rounded-lg">Azure Synapse</span>
+                        <span class="text-xs bg-purple-950/30 border border-purple-800/40 text-purple-300 font-mono px-3 py-1.5 rounded-lg">Azure Data Lake</span>
+                        <span class="text-xs bg-gray-900 border border-gray-800 text-gray-300 px-3 py-1.5 rounded-lg">Microsoft Fabric</span>
+                    </div>
+                </div>
+
+                <div class="glass-card gradient-border p-8 rounded-2xl space-y-6">
+                    <div class="h-12 w-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                        <i data-lucide="database" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white font-display">Modern Storage & Lakehouses</h3>
+                        <p class="text-sm text-gray-400 mt-1">Reliable ACID-compliant lakehouse models and traditional target engines.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="text-xs bg-purple-950/30 border border-purple-800/40 text-purple-300 font-mono px-3 py-1.5 rounded-lg">Databricks</span>
+                        <span class="text-xs bg-cyan-950/30 border border-cyan-800/40 text-cyan-300 font-mono px-3 py-1.5 rounded-lg">Delta Tables</span>
+                        <span class="text-xs bg-gray-900 border border-gray-800 text-gray-300 px-3 py-1.5 rounded-lg">SQL Server</span>
+                        <span class="text-xs bg-gray-900 border border-gray-800 text-gray-300 px-3 py-1.5 rounded-lg">Oracle</span>
+                        <span class="text-xs bg-gray-900 border border-gray-800 text-gray-300 px-3 py-1.5 rounded-lg">MySQL</span>
+                    </div>
+                </div>
+
+                <div class="glass-card gradient-border p-8 rounded-2xl space-y-6 md:col-span-2 lg:col-span-3">
+                    <div class="flex items-center gap-4">
+                        <div class="h-12 w-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white font-display">Data Governance & Interoperability</h3>
+                            <p class="text-sm text-gray-400">Fine-grained modern security layers, data cataloging, and standard healthcare frameworks.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="text-xs bg-purple-950/40 border border-purple-700/50 text-purple-300 font-mono px-4 py-2 rounded-xl">Unity Catalog</span>
+                        <span class="text-xs bg-cyan-950/40 border border-cyan-700/50 text-cyan-300 font-mono px-4 py-2 rounded-xl">FHIR Data Standards</span>
+                        <span class="text-xs bg-gray-900 border border-gray-800 text-gray-300 px-4 py-2 rounded-xl">HL7 Standards</span>
+                        <span class="text-xs bg-emerald-950/30 border border-emerald-900/50 text-emerald-400 px-4 py-2 rounded-xl">Data Modelling</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="space-y-16">
+            <div class="text-center space-y-2">
+                <h2 class="text-4xl font-bold font-display text-white tracking-tight">Professional Trajectory</h2>
+                <p class="text-gray-400 max-w-lg mx-auto text-sm">Validating core architecture delivery inside major tech enterprises.</p>
+            </div>
+
+            <div class="relative border-l-2 border-gray-900 max-w-4xl mx-auto pl-8 md:pl-12 space-y-16">
+                
+                <div class="relative">
+                    <span class="absolute -left-[49px] md:-left-[65px] top-0 bg-black border border-gray-800 p-2 rounded-xl flex items-center justify-center bg-gray-950">
+                        <svg class="w-6 h-6 text-[#00AEEF]" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="6" cy="6" r="3" fill="#06b6d4"/>
+                            <circle cx="18" cy="6" r="2" fill="#a855f7"/>
+                            <circle cx="12" cy="18" r="3" fill="#3b82f6"/>
+                            <line x1="6" y1="6" x2="12" y2="18" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+                            <line x1="18" y1="6" x2="12" y2="18" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+                        </svg>
+                    </span>
+                    
+                    <div class="glass-card p-8 rounded-2xl space-y-4">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-mono text-cyan-400 font-semibold uppercase tracking-wider">March 2024 - Present</span>
+                                <h3 class="text-2xl font-bold text-white font-display mt-0.5">Senior Data Engineer</h3>
+                            </div>
+                            <div class="flex items-center gap-2 bg-gray-900 px-4 py-2 rounded-xl border border-gray-800 self-start md:self-auto">
+                                <span class="text-sm font-semibold text-white">Nagarro Software Pvt Ltd</span>
+                                <span class="text-xs text-gray-500 font-mono">Gurugram, IN</span>
+                            </div>
+                        </div>
+                        <ul class="text-sm text-gray-400 space-y-3 list-none pt-2">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-cyan-400 font-mono mt-0.5">▸</span>
+                                <span>Utilized Azure Data Factory, Azure Synapse, Azure SQL Database, and Azure Data Lake Storage (ADLS) to manage and process large-scale data pipelines.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-cyan-400 font-mono mt-0.5">▸</span>
+                                <span>Engineered automated scripts to convert XML files into Parquet format, and subsequently load them into Delta Tables configurations dynamically.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-cyan-400 font-mono mt-0.5">▸</span>
+                                <span>Implemented Slowly Changing Dimensions (SCD) Type 1 and Type 2 logic using Delta Lake merge operations within Databricks notebooks.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <span class="absolute -left-[49px] md:-left-[65px] top-0 bg-black border border-gray-800 p-2 rounded-xl flex items-center justify-center bg-gray-950">
+                        <svg class="w-6 h-6 opacity-60" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="6" cy="6" r="2.5" fill="#a855f7"/>
+                            <circle cx="18" cy="6" r="2.5" fill="#06b6d4"/>
+                            <circle cx="12" cy="18" r="2.5" fill="#6b7280"/>
+                            <line x1="6" y1="6" x2="12" y2="18" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                        </svg>
+                    </span>
+                    
+                    <div class="glass-card p-8 rounded-2xl space-y-4">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-mono text-purple-400 font-semibold uppercase tracking-wider">October 2021 - February 2024</span>
+                                <h3 class="text-2xl font-bold text-white font-display mt-0.5">Data Engineer</h3>
+                            </div>
+                            <div class="flex items-center gap-2 bg-gray-900 px-4 py-2 rounded-xl border border-gray-800 self-start md:self-auto">
+                                <span class="text-sm font-semibold text-gray-400">Nagarro Software Pvt Ltd</span>
+                                <span class="text-xs text-gray-600 font-mono">Gurugram, IN</span>
+                            </div>
+                        </div>
+                        <ul class="text-sm text-gray-400 space-y-3 list-none pt-2">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-purple-400 font-mono mt-0.5">▸</span>
+                                <span>Converted legacy COBOL code logic into clean, high-performance PySpark Databricks Notebooks for processing.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-purple-400 font-mono mt-0.5">▸</span>
+                                <span>Developed and executed automated test frameworks with Pytest, boosting unit validation parameters from 8% to 85% analytical test coverage.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="space-y-12">
+            <div class="text-center space-y-2">
+                <h2 class="text-4xl font-bold font-display text-white tracking-tight">Enterprise Case Studies</h2>
+                <p class="text-gray-400 max-w-md mx-auto text-sm">Deep cloud data architecture migrations and engineering frameworks.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-3xl p-8 flex flex-col justify-between space-y-6 relative overflow-hidden group">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 bg-cyan-950/40 border border-cyan-900/50 px-2.5 py-1 rounded-md">Cloud Orchestration Architecture</span>
+                            <i data-lucide="database-zap" class="w-5 h-5 text-cyan-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white font-display">Data Assessment & Cloud Migration</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Migrated distributed on-premises source frameworks directly into the Azure cloud network using Azure Synapse Dedicated Pools and data lake storage structures.
+                        </p>
+                        <div class="p-4 rounded-xl bg-cyan-950/20 border border-cyan-900/30 text-sm text-cyan-300 font-medium">
+                            Key Performance Driver: Developed a custom PySpark automation script enabling dynamic concurrent table loading for over 300+ staging tables simultaneously.
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="text-xs bg-gray-950 text-gray-400 font-mono px-2.5 py-1 rounded-md border border-gray-900">Python</span>
+                        <span class="text-xs bg-gray-950 text-cyan-400 font-mono px-2.5 py-1 rounded-md border border-gray-900">PySpark</span>
+                        <span class="text-xs bg-gray-950 text-gray-400 font-mono px-2.5 py-1 rounded-md border border-gray-900">Azure ADF</span>
+                        <span class="text-xs bg-gray-950 text-gray-400 font-mono px-2.5 py-1 rounded-md border border-gray-900">Synapse</span>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 flex flex-col justify-between space-y-6 relative overflow-hidden group">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono uppercase tracking-wider text-purple-400 bg-purple-950/40 border border-purple-900/50 px-2.5 py-1 rounded-md">Infrastructure Modernization</span>
+                            <i data-lucide="shuffle" class="w-5 h-5 text-purple-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white font-display">EDW2ADW Data Platform Refactoring</h3>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Orchestrated the architectural migration of mainframe environments by mapping legacy IBM DataStage logic into modularized, highly distributed pipelines.
+                        </p>
+                        <div class="p-4 rounded-xl bg-purple-950/20 border border-purple-900/30 text-sm text-purple-300 font-medium">
+                            Key Performance Driver: Tuned processing execution maps across Databricks and Delta Tables to optimize script performance boundaries.
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="text-xs bg-gray-950 text-purple-400 font-mono px-2.5 py-1 rounded-md border border-gray-900">Databricks</span>
+                        <span class="text-xs bg-gray-950 text-gray-400 font-mono px-2.5 py-1 rounded-md border border-gray-900">Delta Tables</span>
+                        <span class="text-xs bg-gray-900 text-gray-400 font-mono px-2.5 py-1 rounded-md border border-gray-900">IBM DataStage</span>
+                        <span class="text-xs bg-gray-950 text-gray-400 font-mono px-2.5 py-1 rounded-md border border-gray-900">Azure ADF</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto glass-card p-8 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-5 text-white">
+                <i data-lucide="graduation-cap" class="w-48 h-48"></i>
+            </div>
+            <div class="space-y-3">
+                <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs tracking-wider">
+                    <i data-lucide="award" class="w-4 h-4"></i> ACADEMIC VALIDATION
+                </div>
+                <h3 class="text-2xl font-bold text-white font-display">B.Tech in Computer Science & Engineering</h3>
+                <p class="text-sm text-gray-400">Jodhpur Institute of Engineering and Technology — Rajasthan, India</p>
+            </div>
+            <div class="text-left md:text-right font-mono">
+                <span class="inline-block bg-cyan-500/10 text-cyan-400 px-4 py-1.5 rounded-xl text-sm font-semibold border border-cyan-500/20 mb-2">70% Aggregate</span>
+                <p class="text-xs text-gray-500">Class of June 2021</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-gray-900 bg-gray-950/80 py-12 mt-32 text-center text-xs text-gray-500 font-mono">
+        <p>© 2026 Himalay Rajwani. Engineered for sub-second query rendering.</p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('data-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        
+        const numPoints = 65;
+        const points = [];
+        
+        for (let i = 0; i < numPoints; i++) {
+            points.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                radius: Math.random() * 2 + 1,
+                // Pipeline data sync tracking properties
+                pulsePhase: Math.random() * Math.PI
+            });
+        }
+        
+        function drawNetwork() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.strokeStyle = 'rgba(6, 182, 212, 0.04)';
+            ctx.lineWidth = 0.8;
+            for (let i = 0; i < numPoints; i++) {
+                for (let j = i + 1; j < numPoints; j++) {
+                    const dist = Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y);
+                    if (dist < 170) {
+                        ctx.beginPath();
+                        ctx.moveTo(points[i].x, points[i].y);
+                        ctx.lineTo(points[j].x, points[j].y);
+                        ctx.stroke();
+                        
+                        // Animated Source-to-Target Data Packet stream overlay inside background network lines
+                        if (dist < 100 && Math.random() < 0.01) {
+                            ctx.fillStyle = 'rgba(168, 85, 247, 0.6)';
+                            ctx.beginPath();
+                            ctx.arc((points[i].x + points[j].x)/2, (points[i].y + points[j].y)/2, 1.5, 0, Math.PI*2);
+                            ctx.fill();
+                        }
+                    }
+                }
+            }
+            for (let i = 0; i < numPoints; i++) {
+                const p = points[i];
+                p.pulsePhase += 0.01;
+                let scaleGlow = Math.sin(p.pulsePhase) * 0.2 + 1;
+                
+                ctx.fillStyle = i % 4 === 0 ? 'rgba(168, 85, 247, 0.5)' : (i % 4 === 1 ? 'rgba(16, 185, 129, 0.5)' : 'rgba(6, 182, 212, 0.5)');
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius * scaleGlow, 0, Math.PI * 2);
+                ctx.fill();
+                
+                p.x += p.vx;
+                p.y += p.vy;
+                
+                if (p.x < 0 || p.x > width) p.vx *= -1;
+                if (p.y < 0 || p.y > height) p.vy *= -1;
+            }
+            requestAnimationFrame(drawNetwork);
+        }
+        
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+        
+        drawNetwork();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
